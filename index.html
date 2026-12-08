@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grão do Cerrado | Cafés Especiais</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topo">
+    <div class="container flex-header">
+      <a href="#inicio" class="marca">Grão do Cerrado</a>
+      <nav aria-label="Menu principal">
+        <ul class="menu">
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#simulador">Simular Pedido</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- Apresentação do tema -->
+    <section id="sobre" class="apresentacao">
+      <div class="container">
+        <h1>Cafés especiais torrados semanalmente em Sinop</h1>
+        <p>
+          Selecionamos lotes de pequenos produtores brasileiros e fazemos a torra artesanal
+          sob demanda. Escolha seu perfil sensorial favorito e monte seu pedido mensal abaixo.
+        </p>
+      </div>
+    </section>
+
+    <!-- Conteúdo principal em CSS Grid -->
+    <section id="catalogo" class="secao">
+      <div class="container">
+        <h2>Nossos Grãos</h2>
+        <p class="subtitulo">Disponíveis em pacotes de 250g (grãos ou moído na hora).</p>
+
+        <div class="grid-produtos">
+          <article class="card">
+            <span class="selo">Mais pedido</span>
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220' viewBox='0 0 400 220'><rect width='400' height='220' fill='%23d8c3a5'/><circle cx='200' cy='110' r='55' fill='%234a2c18'/><path d='M200 55 Q215 110 200 165' stroke='%23d8c3a5' stroke-width='5' fill='none'/></svg>"
+              alt="Ilustração minimalista de um grão de café torrado representando o lote Cerrado Mineiro">
+            <div class="card-corpo">
+              <h3>Cerrado Mineiro</h3>
+              <p>Notas de chocolate ao leite, castanha torrada e baixa acidez. Ideal para coado.</p>
+              <p class="preco">R$ 38,00 <span>/ 250g</span></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220' viewBox='0 0 400 220'><rect width='400' height='220' fill='%23cbb08d'/><circle cx='200' cy='110' r='55' fill='%235c3821'/><path d='M200 55 Q185 110 200 165' stroke='%23cbb08d' stroke-width='5' fill='none'/></svg>"
+              alt="Ilustração minimalista de um grão de café representando o lote Caparaó Frutado">
+            <div class="card-corpo">
+              <h3>Caparaó Frutado</h3>
+              <p>Notas de frutas amarelas, rapadura e finalização doce. Excelente na prensa francesa.</p>
+              <p class="preco">R$ 44,00 <span>/ 250g</span></p>
+            </div>
+          </article>
+
+          <article class="card">
+            <img
+              src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='220' viewBox='0 0 400 220'><rect width='400' height='220' fill='%23bfa07a'/><circle cx='200' cy='110' r='55' fill='%23361e0f'/><path d='M200 55 Q215 110 200 165' stroke='%23bfa07a' stroke-width='5' fill='none'/></svg>"
+              alt="Ilustração minimalista de um grão de café intenso representando o lote Mogiana Espresso">
+            <div class="card-corpo">
+              <h3>Mogiana Espresso</h3>
+              <p>Torra média-escura com corpo denso, notas de caramelo e creme persistente.</p>
+              <p class="preco">R$ 40,00 <span>/ 250g</span></p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Área de interação em JavaScript -->
+    <section id="simulador" class="secao secao-destaque">
+      <div class="container">
+        <h2>Simulador de Pedido</h2>
+        <p class="subtitulo">Calcule o valor do seu pedido e ganhe 10% de desconto a partir de 3 pacotes.</p>
+
+        <form id="form-pedido" class="form-box" novalidate>
+          <div class="campo">
+            <label for="produto">Escolha o café:</label>
+            <select id="produto" name="produto">
+              <option value="">-- Selecione um lote --</option>
+              <option value="38">Cerrado Mineiro (R$ 38,00)</option>
+              <option value="44">Caparaó Frutado (R$ 44,00)</option>
+              <option value="40">Mogiana Espresso (R$ 40,00)</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="moagem">Tipo de moagem:</label>
+            <select id="moagem" name="moagem">
+              <option value="Em grãos">Em grãos</option>
+              <option value="Moído para filtro">Moído para filtro (coador)</option>
+              <option value="Moído para espresso">Moído para espresso</option>
+            </select>
+          </div>
+
+          <div class="campo">
+            <label for="quantidade">Quantidade de pacotes (250g):</label>
+            <input type="number" id="quantidade" name="quantidade" min="1" max="50" value="1">
+          </div>
+
+          <button type="submit" class="btn">Calcular Total</button>
+        </form>
+
+        <div id="resultado" class="caixa-resultado" aria-live="polite">
+          Preencha os campos acima para visualizar o orçamento.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato" class="rodape">
+    <div class="container">
+      <p><strong>Grão do Cerrado Torrefação</strong> — Sinop, MT | Contato: contato@graodocerrado.com.br</p>
+      <p class="creditos">
+        Projeto acadêmico desenvolvido por: Artur Carvalho - UNEMAT (2026.2)
+      </p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,322 @@
+/* Reset e Box Model */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --cor-primaria: #4a2c18;
+  --cor-secundaria: #8c583a;
+  --cor-fundo: #faf6f0;
+  --cor-superficie: #ffffff;
+  --cor-texto: #2b211a;
+  --cor-borda: #dfd3c3;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.6;
+}
+
+.container {
+  width: 92%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+/* Cabeçalho fixo (Position + Flexbox) */
+.topo {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  padding: 1rem 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.flex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.marca {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.menu {
+  list-style: none;
+  display: flex;
+  gap: 1.25rem;
+}
+
+/* Seletor combinador descendente */
+nav ul li a {
+  color: #f5ebe0;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.35rem 0.5rem;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+nav ul li a:hover,
+nav ul li a:focus {
+  background-color: var(--cor-secundaria);
+  color: #ffffff;
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Apresentação */
+.apresentacao {
+  background-color: #efe5d8;
+  padding: 3.5rem 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.apresentacao h1 {
+  font-size: 2rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.75rem;
+}
+
+.apresentacao p {
+  max-width: 680px;
+  font-size: 1.1rem;
+}
+
+/* Seções */
+.secao {
+  padding: 3rem 0;
+}
+
+.secao-destaque {
+  background-color: #f3ece2;
+  border-top: 1px solid var(--cor-borda);
+}
+
+h2 {
+  font-size: 1.6rem;
+  color: var(--cor-primaria);
+  margin-bottom: 0.35rem;
+}
+
+/* Pseudoelemento ::before */
+h2::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  background-color: var(--cor-secundaria);
+  border-radius: 50%;
+  margin-right: 0.6rem;
+  vertical-align: middle;
+}
+
+.subtitulo {
+  margin-bottom: 1.75rem;
+  color: #594a3e;
+}
+
+/* Catálogo em CSS Grid */
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  position: relative;
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 16px rgba(74, 44, 24, 0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Selo com position absolute */
+.selo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+}
+
+.card-corpo {
+  padding: 1.25rem;
+}
+
+.card-corpo h3 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.5rem;
+}
+
+.preco {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cor-secundaria);
+}
+
+.preco span {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: #594a3e;
+}
+
+/* Formulário e Simulador */
+.form-box {
+  background-color: var(--cor-superficie);
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  padding: 1.5rem;
+  max-width: 540px;
+}
+
+.campo {
+  margin-bottom: 1rem;
+}
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+/* Seletor de atributo + elementos */
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 0.65rem;
+  border: 1px solid #bba994;
+  border-radius: 4px;
+  font-size: 1rem;
+  background-color: #ffffff;
+}
+
+select:focus,
+input[type="number"]:focus {
+  outline: 2px solid var(--cor-primaria);
+  border-color: var(--cor-primaria);
+}
+
+.btn {
+  background-color: var(--cor-primaria);
+  color: #ffffff;
+  border: none;
+  padding: 0.75rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--cor-secundaria);
+  outline: 2px solid var(--cor-primaria);
+  outline-offset: 2px;
+}
+
+.caixa-resultado {
+  margin-top: 1.25rem;
+  padding: 1.15rem;
+  max-width: 540px;
+  background-color: var(--cor-superficie);
+  border-left: 4px solid var(--cor-primaria);
+  border-radius: 4px;
+}
+
+.caixa-resultado.erro {
+  border-left-color: #b02a2a;
+  background-color: #fdf2f2;
+  color: #7f1d1d;
+}
+
+/* Rodapé */
+.rodape {
+  background-color: var(--cor-primaria);
+  color: #f5ebe0;
+  padding: 1.75rem 0;
+  font-size: 0.92rem;
+}
+
+.creditos {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  color: #d8c3a5;
+}
+
+/* Responsividade (tablet e celular até 360px) */
+@media (max-width: 850px) {
+  .grid-produtos {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .flex-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .grid-produtos {
+    grid-template-columns: 1fr;
+  }
+
+  .apresentacao h1 {
+    font-size: 1.55rem;
+  }
+}
+
+/* Estilo de impressão */
+@media print {
+  .topo,
+  .btn {
+    display: none;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #000000;
+  }
+
+  .card,
+  .form-box,
+  .caixa-resultado {
+    border: 1px solid #999999;
+    box-shadow: none;
+  }
+}
